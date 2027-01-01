@@ -1,8 +1,16 @@
 {
   "source/_assets/css/main.css": {
-    "file": "assets/main-BcZ4BcyM.css",
+    "file": "assets/main-BhGqY5QR.css",
     "src": "source/_assets/css/main.css",
     "isEntry": true
+  },
+  "source/_assets/fonts/instrument-sans-latin-wght-italic.woff2": {
+    "file": "assets/instrument-sans-latin-wght-italic-Cd-OPpGw.woff2",
+    "src": "source/_assets/fonts/instrument-sans-latin-wght-italic.woff2"
+  },
+  "source/_assets/fonts/instrument-sans-latin-wght-normal.woff2": {
+    "file": "assets/instrument-sans-latin-wght-normal-C3if3YWj.woff2",
+    "src": "source/_assets/fonts/instrument-sans-latin-wght-normal.woff2"
   },
   "source/_assets/js/main.js": {
     "file": "assets/main-l0sNRNKZ.js",
