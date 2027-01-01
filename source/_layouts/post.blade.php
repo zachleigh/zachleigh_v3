@@ -3,37 +3,26 @@
 @section('body')
 
 <article>
-    <header class="mb-12">
-        <a href="/blog" class="text-sm text-[#2F9FD0] hover:underline transition-colors">
-            ← Writing
-        </a>
-        <h1 class="text-3xl font-semibold tracking-tight mt-6 mb-3">{{ $page->title }}</h1>
-        <div class="w-8 h-0.5 bg-[#2F9FD0] mb-3"></div>
-        @if ($page->date)
-        <p class="text-sm text-gray-400">{{ date('F j, Y', $page->date) }}</p>
-        @endif
-    </header>
+    <h1 class="text-3xl sm:text-[2.625rem] leading-tight sm:leading-tight font-semibold tracking-tight text-balance">{{ $page->title }}</h1>
+    @if ($page->date)
+    <p class="mt-3.5 text-muted">{{ date('F j, Y', $page->date) }}</p>
+    @endif
 
-    <div class="prose-content text-gray-700 leading-relaxed">
+    <div class="prose-content mt-11 max-w-[36em]">
         @yield('content')
     </div>
 
-    <footer class="mt-16 pt-8 border-t border-gray-100">
-        <div class="flex justify-between text-sm text-gray-400">
-            @if ($page->getPrevious())
-            <a href="{{ $page->getPrevious()->getUrl() }}" class="hover:text-[#2F9FD0] transition-colors">
-                ← {{ $page->getPrevious()->title }}
-            </a>
-            @else
-            <span></span>
-            @endif
-            @if ($page->getNext())
-            <a href="{{ $page->getNext()->getUrl() }}" class="hover:text-[#2F9FD0] transition-colors">
-                {{ $page->getNext()->title }} →
-            </a>
-            @endif
-        </div>
-    </footer>
+    {{-- Posts are sorted newest first, so getPrevious() is the newer post. --}}
+    <p class="mt-14 max-w-[36em]">
+        Written by <a href="/" class="underline decoration-accent decoration-3 underline-offset-6 hover:text-accent">{{ $page->siteName }}</a>.
+        @if ($page->getPrevious())
+        The next post is <a href="{{ $page->getPrevious()->getUrl() }}" class="underline decoration-accent decoration-3 underline-offset-6 hover:text-accent">{{ $page->getPrevious()->title }}</a>.
+        @endif
+        @if ($page->getNext())
+        The one before it was <a href="{{ $page->getNext()->getUrl() }}" class="underline decoration-accent decoration-3 underline-offset-6 hover:text-accent">{{ $page->getNext()->title }}</a>.
+        @endif
+        See <a href="/blog" class="underline decoration-accent decoration-3 underline-offset-6 hover:text-accent">all writing</a>.
+    </p>
 </article>
 
 @endsection
