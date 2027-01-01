@@ -6,33 +6,29 @@ description: Articles and notes on software development, tools, and craft.
 
 @section('body')
 
-<h1 class="text-3xl font-semibold tracking-tight mb-2">Writing</h1>
-<div class="w-8 h-0.5 bg-[#2F9FD0] mb-4"></div>
-<p class="text-gray-500 mb-12">Thoughts on software, tools, and things I'm figuring out.</p>
+<h1 class="text-3xl sm:text-[2.625rem] leading-tight sm:leading-tight font-semibold tracking-tight">Writing</h1>
+<p class="mt-3.5 text-muted">Thoughts on software, tools, and things I'm figuring out.</p>
 
 @if ($posts->count() > 0)
-    <ul class="space-y-10">
-        @foreach ($posts->sortByDesc('date') as $post)
-        <li class="border-b border-gray-100 pb-10 last:border-0 pl-3 border-l-2 border-l-transparent hover:border-l-[#2F9FD0] transition-colors">
-            <a href="{{ $post->getUrl() }}" class="group">
-                <h2 class="text-lg font-medium group-hover:text-[#2F9FD0] transition-colors mb-1">
-                    {{ $post->title }}
-                </h2>
-            </a>
+<ul class="mt-12 space-y-9">
+    @foreach ($posts->sortByDesc('date') as $post)
+    <li>
+        <div class="flex flex-wrap justify-between gap-x-6">
+            <h2><a href="{{ $post->getUrl() }}" class="underline decoration-accent decoration-3 underline-offset-6 hover:text-accent">{{ $post->title }}</a></h2>
             @if ($post->date)
-            <p class="text-sm text-gray-400 mb-2">{{ date('F j, Y', $post->date) }}</p>
+            <p class="text-muted">{{ date('F j, Y', $post->date) }}</p>
             @endif
-            @if ($post->description)
-            <p class="text-gray-600 text-sm leading-relaxed">{{ $post->description }}</p>
-            @endif
-            <a href="{{ $post->getUrl() }}" class="inline-block mt-3 text-sm text-[#2F9FD0] hover:underline">
-                Read →
-            </a>
-        </li>
-        @endforeach
-    </ul>
+        </div>
+        @if ($post->description)
+        <p class="mt-1">{{ $post->description }}</p>
+        @endif
+    </li>
+    @endforeach
+</ul>
 @else
-    <p class="text-gray-500">Nothing here yet — check back soon.</p>
+<p class="mt-12">Nothing here yet — check back soon.</p>
 @endif
+
+<p class="mt-14">Written by <a href="/" class="underline decoration-accent decoration-3 underline-offset-6 hover:text-accent">{{ $page->siteName }}</a>.</p>
 
 @endsection
