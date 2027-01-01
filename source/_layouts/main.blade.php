@@ -14,9 +14,21 @@
     </head>
     <body class="bg-page text-ink font-sans text-lg leading-[1.7] antialiased">
 
-        <main class="max-w-[808px] mx-auto px-6 pt-14 pb-20 sm:pt-24 lg:pt-34">
-            @yield('body')
-        </main>
+        <div class="max-w-[1040px] mx-auto px-6 pt-10 pb-18 md:pt-22 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-10 md:gap-x-18 items-start">
+            <header>
+                <a href="/" class="text-[1.625rem] font-bold hover:text-accent">{{ $page->siteName }}</a>
+                <p class="mt-2.5 text-base leading-relaxed text-muted">Software developer in Chiba, Japan</p>
+                <nav class="mt-5 py-4 flex gap-6 border-y border-line md:mt-7 md:pt-6 md:pb-0 md:flex-col md:items-start md:gap-2 md:border-b-0">
+                    <a href="/" class="underline decoration-3 underline-offset-6 hover:decoration-accent {{ $page->getPath() === '' ? 'decoration-accent' : 'decoration-transparent' }}" @if ($page->getPath() === '') aria-current="page" @endif>Home</a>
+                    <a href="/blog" class="underline decoration-3 underline-offset-6 hover:decoration-accent {{ $page->isActive('/blog') ? 'decoration-accent' : 'decoration-transparent' }}" @if ($page->isActive('/blog')) aria-current="page" @endif>Writing</a>
+                    <a href="https://github.com/zachleigh" class="underline decoration-3 underline-offset-6 decoration-transparent hover:decoration-accent">GitHub</a>
+                </nav>
+            </header>
+
+            <main>
+                @yield('body')
+            </main>
+        </div>
 
     </body>
 </html>
