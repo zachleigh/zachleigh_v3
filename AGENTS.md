@@ -16,7 +16,8 @@ Run Vite before Jigsaw when building, because the templates read Vite's manifest
 ## Where things are
 
 - `source/index.blade.php`, `source/blog.blade.php`: the two pages
-- `source/_layouts/`: `main` (page shell) and `post` (blog post)
+- `source/_layouts/`: `main` (page shell and sidebar) and `post` (blog post)
+- `source/_partials/post-list.blade.php`: the post list on both pages
 - `source/_assets/css/main.css`: Tailwind entry point and the `.prose-content` styles for post bodies
 - `source/_posts/`: published posts, served at `/blog/{filename}`. The folder doesn't exist while nothing is published.
 - `drafts/posts/`: unpublished posts, which are not built
@@ -29,8 +30,8 @@ Run Vite before Jigsaw when building, because the templates read Vite's manifest
 ## Conventions
 
 - Style with Tailwind utility classes in the templates. Add custom CSS only for Markdown content that can't carry classes.
-- The theme is a soft dark page with yellow link underlines. Its colors are the `page`, `raised`, `ink`, `muted` and `accent` tokens in `main.css`.
-- There is no header or footer: links live in the sentences, such as the intro on the home page.
+- The theme is a soft dark page with yellow link underlines. Its colors are the `page`, `raised`, `ink`, `muted`, `accent` and `line` tokens in `main.css`.
+- The name and menu sit in a left sidebar, which stacks above the content below 768px. There is no footer.
 - Pages extend `_layouts.main` and put their content in `@section('body')`.
 - Posts are Markdown with the front matter shown in `README.md`. `date` is a Unix timestamp.
 - Don't publish a draft (move it to `source/_posts/`) or rewrite Zach's prose unless asked.

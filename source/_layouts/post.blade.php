@@ -13,16 +13,14 @@
     </div>
 
     {{-- Posts are sorted newest first, so getPrevious() is the newer post. --}}
-    <p class="mt-14 max-w-[36em]">
-        Written by <a href="/" class="underline decoration-accent decoration-3 underline-offset-6 hover:text-accent">{{ $page->siteName }}</a>.
+    <footer class="mt-12 max-w-[36em] space-y-5">
         @if ($page->getPrevious())
-        The next post is <a href="{{ $page->getPrevious()->getUrl() }}" class="underline decoration-accent decoration-3 underline-offset-6 hover:text-accent">{{ $page->getPrevious()->title }}</a>.
+        <p><span class="block text-base text-muted">Next post</span><a href="{{ $page->getPrevious()->getUrl() }}" class="underline decoration-accent decoration-3 underline-offset-6 hover:text-accent">{{ $page->getPrevious()->title }}</a></p>
         @endif
         @if ($page->getNext())
-        The one before it was <a href="{{ $page->getNext()->getUrl() }}" class="underline decoration-accent decoration-3 underline-offset-6 hover:text-accent">{{ $page->getNext()->title }}</a>.
+        <p><span class="block text-base text-muted">Previous post</span><a href="{{ $page->getNext()->getUrl() }}" class="underline decoration-accent decoration-3 underline-offset-6 hover:text-accent">{{ $page->getNext()->title }}</a></p>
         @endif
-        See <a href="/blog" class="underline decoration-accent decoration-3 underline-offset-6 hover:text-accent">all writing</a>.
-    </p>
+    </footer>
 </article>
 
 @endsection
